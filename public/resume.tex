@@ -1,0 +1,364 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=2 cm, % seperation between body and page edge from the top
+    bottom=2 cm, % seperation between body and page edge from the bottom
+    left=2 cm, % seperation between body and page edge from the left
+    right=2 cm, % seperation between body and page edge from the right
+    footskip=1.0 cm, % seperation between body and footer
+    % showframe % for debugging 
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Madhu Bashini S's CV},
+    pdfauthor={Madhu Bashini S},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+\pagenumbering{gobble} % no page numbering
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.3 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont Madhu Bashini S
+
+        \vspace{5 pt}
+
+        \normalsize
+        \mbox{Chennai, India}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+
+        \mbox{\hrefWithoutArrow{mailto:madhubashini353@gmail.com}{madhubashini353@gmail.com}}%
+\kern 5.0pt%
+\AND%
+\kern 5.0pt%
+\mbox{\hrefWithoutArrow{tel:+917358115463}{+91 7358115463}}%
+\kern 5.0pt%
+\AND%
+\kern 5.0pt%
+
+        \mbox{\hrefWithoutArrow{https://github.com/MadhuBashini107}{https://github.com/MadhuBashini107}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/madhubashini}{https://linkedin.com/in/madhubashini}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://huggingface.co/madhuuuu10}{https://huggingface.co/madhuuuu10}}%
+    \end{header}
+
+    \vspace{5 pt - 0.3 cm}
+
+    \section{Objective}
+
+        \begin{onecolentry}
+            Electronics and Communication Engineering student with strong interest in VLSI design, digital electronics, and machine learning. Skilled in Verilog HDL, RTL design, embedded systems, and RL-based AI development. Built and deployed two RL environments for the Meta PyTorch OpenEnv Hackathon. Eager to apply hardware and software skills in a challenging internship.
+        \end{onecolentry}
+
+    \section{Education}
+
+        \begin{twocolentry}{
+            Sept 2023 -- May 2027
+        }
+            \textbf{Saveetha Engineering College} -- Thandalam, Chennai
+
+            B.E. Electronics and Communication Engineering\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item CGPA (till 5th Sem): 8.28
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{Skills}
+
+        \begin{onecolentry}
+            \textbf{ML/AI:} Python, PyTorch, RL (GRPO), LoRA, NLP, Qwen2.5, GPT-4o, Prompt Engineering
+
+            \textbf{MLOps:} Docker, FastAPI, HuggingFace, REST APIs, Pytest
+
+            \textbf{Hardware/VLSI:} Verilog HDL, RTL/FSM Design, ModelSim, Vivado, Cadence (90nm)
+
+            \textbf{Embedded:} Arduino, ESP32, Embedded C, Sensor Interfacing
+
+            \textbf{Tools:} Git, GitHub, NumPy, Linux, SQL (Learning)
+
+            \textbf{Soft Skills:} Communication, Active Listening, Teamwork, Presentation
+        \end{onecolentry}
+
+    \section{Projects}
+
+        \begin{twocolentry}{
+            Apr 2026
+        }
+            \textbf{CollapseNet v3 -- Fleet AI Oversight}, Meta PyTorch OpenEnv Hackathon\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \textbf{\textit{Python · GRPO · LoRA · Qwen2.5-1.5B · TRL · Unsloth · FastAPI · Docker · HuggingFace}}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Multi-agent \textbf{RL} environment simulating AI model collapse across Science, Medicine, and Legal agents; trained Fleet AI Watchdog using \textbf{GRPO} on \textbf{Qwen2.5-1.5B} with \textbf{LoRA} -- reward improved from 0.90 to 0.989 over 17 steps.
+                \item Six-dimensional reward function (hallucination detection 30\%, severity 20\%, trend 15\%, retraining F1 20\%, explanation 15\%); cross-agent contamination matrix with directional spread rates.
+                \item Real-time dashboard (\textbf{Chart.js}) with collapse indicators, contamination logs, and reward curves; deployed on \textbf{HuggingFace Spaces} via \textbf{Docker} with full OpenEnv REST API.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            Apr 2026
+        }
+            \textbf{Customer Support Triage -- OpenEnv RL Environment}, Meta PyTorch OpenEnv Hackathon\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \textbf{\textit{Python · FastAPI · Docker · OpenAI API · Pytest · HuggingFace Spaces}}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{RL} environment where agents triage support tickets across category, priority, escalation, and response; 9 hand-crafted scenarios across 3 difficulty tiers (Easy/Medium/Hard including GDPR, SLA breach, account breach).
+                \item Reward function with partial credit; achieved ~0.82/~0.68/~0.55 across difficulty levels with \textbf{gpt-4o-mini}; deployed on \textbf{HuggingFace Spaces} with session-managed REST API.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        }
+            \textbf{Mini SoC Design -- Verilog HDL}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \textbf{\textit{Verilog HDL · RTL Design · FSM · Testbench · ModelSim / Vivado}}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Designed modular SoC integrating \textbf{ALU}, 8-register file, \textbf{FSM}-based control unit, and memory interface with address decoding; verified through directed and random RTL testbenches.
+                \item Validated timing constraints, inter-module communication, and signal integrity via simulation waveforms.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        }
+            \textbf{Parking Management System -- Verilog HDL}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \textbf{\textit{Verilog HDL · FSM · Counters · Registers · Simulation}}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{FSM}-based parking system (IDLE, ENTRY\_CHECK, ENTRY\_GRANT, EXIT\_GRANT, FULL) with up/down counters for slot tracking; validated all state transitions and edge cases through simulation testbenches.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        }
+            \textbf{Laser Tripwire Security System -- ESP32 (Embedded Systems)}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \textbf{\textit{ESP32 DevKit · Laser Module · LDR · Buzzer · LED · Resistors · Embedded C}}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built an intrusion detection system using \textbf{ESP32 DevKit} where an \textbf{LDR} continuously monitors laser beam intensity; triggers buzzer and LED alert instantly on beam break.
+                \item Implemented threshold-based detection logic in \textbf{Embedded C} with \textbf{ADC} reading from LDR; calibrated sensitivity through resistor tuning for reliable false-alarm-free triggering.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        }
+            \textbf{Home Automation System -- Arduino (Embedded Systems / IoT)}\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \textbf{\textit{Arduino Uno · DHT11 · PIR Sensor · Relay Module · Embedded C · Serial Communication}}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Automated fan and lighting control using \textbf{DHT11} (temp/humidity) and \textbf{PIR sensor} via relay modules; fan triggers above 30°C, lights on motion detection, with manual serial override.
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{Experience}
+
+        \begin{twocolentry}{
+            Dec 2025 -- Jan 2026
+        }
+            \textbf{Inplant Training}, Retech Solutions -- Chennai\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Acquired knowledge in \textbf{embedded systems}, \textbf{microcontroller programming}, and \textbf{Arduino}-based sensor interfacing.
+                \item Performed debugging via serial communication tools and developed real-time data monitoring applications.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+            Jan 2025 -- Feb 2025
+        }
+            \textbf{Internship}, Innov Edge Technology -- Chennai\end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Developed microcontroller-based systems with external peripheral interfacing and \textbf{embedded C} programming.
+                \item Performed hardware debugging, serial validation, and documented results in industry-style reports.
+            \end{highlights}
+        \end{onecolentry}
+
+\end{document}
