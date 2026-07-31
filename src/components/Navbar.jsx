@@ -19,7 +19,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar__brand">
-        <a href="#" className="navbar__name">&lt;/&gt; MADHU DEV</a>
+        <a href="#" className="navbar__name">MADHU</a>
       </div>
 
       <button className="navbar__menu-btn" onClick={() => setIsOpen(!isOpen)}>
