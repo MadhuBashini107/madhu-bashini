@@ -908,110 +908,90 @@ img {
   }
 }
 
-/* --- About (ID Card) --- */
-.about-section {
+/* --- Education --- */
+.education-section {
   background: var(--bg);
   border-bottom: var(--border);
   padding: var(--space-3xl) var(--space-xl);
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
-.about-id-card {
-  width: 100%;
-  max-width: 800px;
+.education-section__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.education-card {
   background: var(--white);
   border: 4px solid var(--ink);
-  box-shadow: 16px 16px 0 var(--accent-magenta);
+  box-shadow: 12px 12px 0 var(--accent-magenta);
+  display: flex;
+  flex-direction: column;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.education-card:hover {
+  transform: translate(6px, 6px);
+  box-shadow: 6px 6px 0 var(--accent-magenta);
+}
+
+.education-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 4px solid var(--ink);
+  background: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.education-card__period {
+  background: var(--accent-magenta);
+  color: var(--ink);
+  padding: 4px 8px;
+}
+
+.education-card__main {
+  padding: var(--space-2xl);
   display: flex;
   flex-direction: column;
 }
 
-.about-id-card__header {
-  background: var(--ink);
-  color: var(--white);
-  padding: var(--space-md);
-  text-align: center;
+.education-card__degree {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
 }
-.about-id-card__header h3 {
+
+.education-card__institution {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1.25rem;
-  letter-spacing: 0.2em;
+  color: var(--accent-magenta);
+  text-transform: uppercase;
+  margin-bottom: var(--space-xl);
 }
 
-.about-id-card__body {
-  display: flex;
-  padding: var(--space-xl);
-  gap: var(--space-xl);
-}
-
-.about-id-card__photo {
-  width: 200px;
-  height: 250px;
-  border: 4px solid var(--ink);
-  background: var(--accent-teal);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 6px 6px 0 var(--ink);
-  flex-shrink: 0;
-}
-.photo-placeholder {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 3rem;
-  color: var(--ink);
-}
-
-.about-id-card__info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  flex: 1;
-}
-
-.about-id-card__label {
+.education-card__cgpa-badge {
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 1rem;
   text-transform: uppercase;
-  color: var(--white);
   background: var(--ink);
-  padding: 2px 6px;
+  color: var(--white);
+  padding: 12px 24px;
   width: fit-content;
-  margin-bottom: 4px;
-}
-
-.about-id-card__value {
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
-.about-id-card__value.highlight {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--accent-magenta);
-}
-
-.about-id-card__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
-  margin-top: auto;
-  border-top: 3px solid var(--ink);
-  padding-top: var(--space-md);
-}
-
-@media (max-width: 768px) {
-  .about-id-card__body {
-    flex-direction: column;
-    align-items: center;
-  }
-  .about-id-card__grid {
-    grid-template-columns: 1fr;
-  }
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--accent-yellow);
 }
 
 /* --- Contact --- */
