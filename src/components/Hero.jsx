@@ -3,11 +3,10 @@ import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { SiHuggingface } from 'react-icons/si';
 
 function Hero() {
-  const codeSnippet = `> const engineer = {
-  domain: 'Electronics',
-  specialty: 'Silicon Design',
-  passion: 'RL Environments'
-}`;
+  const codeSnippet = `module madss (
+  parameter Domain = "Electronics",
+  parameter Focus  = "VLSI and Machine Learning"
+);`;
 
   const getIcon = (name) => {
     switch(name) {
@@ -56,7 +55,7 @@ function Hero() {
 
         <div className="hero__visual">
           <div className="hero__image-wrapper">
-             <img src="/e39039ed0bae10eb5bc01f8c93a001e1.jpg" alt="Profile" className="hero__image-placeholder" style={{ objectFit: 'cover', width: '100%', height: '100%' }} onError={(e) => { e.target.src = 'https://placehold.co/400x533/FF90E8/000000?text=Profile'; }} />
+             <img src="/hero.jpeg" alt="Profile" className="hero__image-placeholder" style={{ objectFit: 'cover', objectPosition: '75% 10%', width: '100%', height: '100%', filter: 'grayscale(100%) contrast(120%)' }} onError={(e) => { e.target.src = 'https://placehold.co/400x533/FF90E8/000000?text=Profile'; }} />
              
              <div className="hero__code-block">
                <pre><code>{codeSnippet}</code></pre>
