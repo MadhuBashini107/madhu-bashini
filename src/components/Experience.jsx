@@ -3,30 +3,32 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Experience() {
   const [ref, isVisible] = useScrollReveal();
+  const accents = ['yellow', 'teal', 'magenta', 'violet'];
 
   return (
     <section className="experience-section" id="experience" ref={ref}>
       <div className="experience-section__inner">
         <div className="section-title-block">
-          <h2>EXPERIENCE<br/>LOG</h2>
+          <h2>EXPERIENCE</h2>
         </div>
         
-        <div className="experience-tickets">
+        <div className="experience-grid">
           {experience.map((exp, i) => (
-            <div key={i} className="exp-ticket">
-              <div className="exp-ticket__left">
-                <span className="exp-ticket__year">{exp.period.split('—')[0].trim()}</span>
-                <span className="exp-ticket__year-end">{exp.period.split('—')[1]?.trim() || 'PRESENT'}</span>
+            <div key={i} className="experience-card">
+              <div className={`experience-card__top experience-card__top--${accents[i % accents.length]}`}>
+                <span className="experience-card__period">{exp.period}</span>
+                <span className="experience-card__location">{exp.location}</span>
               </div>
-              <div className="exp-ticket__divider"></div>
-              <div className="exp-ticket__main">
-                <h3 className="exp-ticket__role">{exp.role}</h3>
-                <p className="exp-ticket__company">@{exp.company} [{exp.location}]</p>
-                <div className="exp-ticket__highlights">
+              
+              <div className="experience-card__main">
+                <h3 className="experience-card__role">{exp.role}</h3>
+                <div className="experience-card__company">{exp.company}</div>
+                
+                <ul className="experience-card__highlights">
                   {exp.highlights.map((h, j) => (
-                    <p key={j} className="exp-ticket__highlight">{h}</p>
+                    <li key={j} className="experience-card__highlight">{h}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             </div>
           ))}

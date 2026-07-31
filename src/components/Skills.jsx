@@ -7,21 +7,20 @@ function Skills() {
   return (
     <section className="skills" id="skills" ref={ref}>
       <div className="skills__header">
-        <h2>SKILLS <br/> &rarr;</h2>
+        <h2>TECHNICAL SKILLS</h2>
       </div>
       
-      <div className="skills__content">
-        {skills.map(category => (
-          <div key={category.category} className="skills__category-box">
-            <div className={`skills__icon-box skills__icon-box--${category.accent}`}>
-              <span className="skills__icon-text">{category.category.substring(0, 2).toUpperCase()}</span>
+      <div className="skills__bento">
+        {skills.map((category, i) => (
+          <div key={category.category} className={`skills__card skills__card--${category.accent}`}>
+            <div className="skills__card-top">
+              <span className="skills__card-id">0{i + 1}</span>
+              <h3 className="skills__card-title">{category.category}</h3>
             </div>
-            <span className="skills__category-name">{category.category}</span>
-            <div className="skills__tags">
-               {category.items.slice(0, 2).map(item => (
-                 <span key={item} className="skills__mini-tag">{item}</span>
-               ))}
-               {category.items.length > 2 && <span className="skills__mini-tag">+{category.items.length - 2}</span>}
+            <div className="skills__card-tags">
+              {category.items.map(item => (
+                <span key={item} className="skills__tag">{item}</span>
+              ))}
             </div>
           </div>
         ))}

@@ -11,7 +11,7 @@ export default function Projects() {
         <h2>FEATURED PROJECTS</h2>
       </div>
 
-      <div className="projects-section__grid">
+      <div className="projects-section__carousel">
         {projects.map((project, i) => (
           <ProjectCard key={i} project={project} index={i} />
         ))}
